@@ -31,7 +31,7 @@ function showAgent(a){
  var box=$("#agentResult");if(!box)return;
  box.classList.add("show");
  $("#agentResultBody").innerHTML=
-  "<b>"+esc(a.name)+"</b> is live on web.<div class='mono'>AGENT ID · "+esc(a.id)+"<br>TELEGRAM PAIRING CODE · "+esc(a.telegramPairingCode||a.pairingCode||"")+"<br>PASSPORT · "+(a.passportScore==null?"no receipts yet":a.passportScore)+"</div>"+
+  "<b>"+esc(a.name)+"</b> is live on web.<div class='mono'>AGENT ID · "+esc(a.id)+"<br>TELEGRAM PAIRING CODE · "+esc(a.telegramPairingCode||a.pairingCode||"")+"<br>PASSPORT · "+((a.passport&&a.passport.score)!=null?a.passport.score:"no receipts yet")+"</div>"+
   "<p style='margin-top:10px;font-size:14px;color:#55467d'>Open one Cognitive bot in Telegram and send pairing code above. Same mind, same passport, inside your chat. Bot opens to public after pairing goes live; your code stays valid.</p>";
  var idEl=$("#courtAgentId");if(idEl&&!idEl.value)idEl.value=a.id;
  var pp=$("#passportId");if(pp&&!pp.value)pp.value=a.id;
@@ -54,7 +54,7 @@ if(createBtn){createBtn.addEventListener("click",function(){
   nogoScoring:!$("#swNogo").classList.contains("off"),
   website:$("#hp").value
  })}).then(function(j){
-  showAgent(j.agent||j);toast("Agent created. Pairing code ready.");
+  var ag=j.agent||j;if(j.telegramPairingCode)ag.telegramPairingCode=j.telegramPairingCode;showAgent(ag);toast("Agent created. Pairing code ready.");
   $("#agentResult").scrollIntoView({behavior:"smooth",block:"center"});
  }).catch(function(e){toast("Could not create agent: "+e.message)})
  .finally(function(){createBtn.disabled=false;createBtn.innerHTML="Create agent on web<small>COGNITIVE.INK STUDIO</small>"});
@@ -82,18 +82,18 @@ if(courtBtn){courtBtn.addEventListener("click",function(){
   amountEth:Number($("#courtAmount").value||0),
   confidence:Number($("#courtConf").value),
   thesis:($("#courtThesis").value||"").trim(),
-  source:$("#courtSource").value
+  source:({onchain:"own",official:"web",x:"x",telegram:"telegram",agent:"own"})[$("#courtSource").value]||"other"
  })}).then(function(j){
-  var r=j.receipt||j;
+  var r=j.receipt||j;var args=j.arguments||r.arguments||{};
   $("#courtResult").classList.add("show");
   var v=(r.verdict||"HOLD").toUpperCase();
   document.querySelectorAll(".verdict span").forEach(function(s){
    s.className="";if(s.textContent===v)s.className="on-"+v.toLowerCase();
   });
-  $("#mindProp").textContent=r.proponent||"";
-  $("#mindSkep").textContent=r.skeptic||"";
-  $("#mindJudge").textContent=r.riskJudge||"";
-  $("#receiptBody").innerHTML="<b>Receipt sealed before outcome.</b><div class='mono'>RECEIPT · "+esc(r.id||"")+"<br>HASH · "+esc(r.hash||"")+"<br>VERDICT · "+esc(v)+(r.tokenSymbol?"<br>TOKEN · "+esc(r.tokenSymbol):"")+"</div>";
+  $("#mindProp").textContent=args.proponent||"";
+  $("#mindSkep").textContent=args.skeptic||"";
+  $("#mindJudge").textContent=args.riskJudge||"";
+  $("#receiptBody").innerHTML="<b>Receipt sealed before outcome.</b><div class='mono'>RECEIPT · "+esc(r.id||"")+"<br>HASH · "+esc(r.hash||"")+"<br>VERDICT · "+esc(v)+(r.token&&r.token.symbol?"<br>TOKEN · $"+esc(r.token.symbol):"")+"</div>";
   toast("Verdict "+v+". Receipt sealed.");
   $("#courtResult").scrollIntoView({behavior:"smooth",block:"center"});
   loadState();
@@ -115,9 +115,9 @@ if(ppBtn){ppBtn.addEventListener("click",function(){
   var p=j.passport||j;
   $("#passportResult").classList.add("show");
   $("#ppScore").textContent=(p.score==null?"–":p.score);
-  $("#ppName").textContent=p.name||id;
+  $("#ppName").textContent=j.name||p.name||id;
   $("#ppMeta").textContent="AGENT ID · "+id+" · "+(p.receipts||0)+" RECEIPTS";
-  setBar("#barJudgment",p.judgment);setBar("#barRestraint",p.restraint);setBar("#barCalibration",p.calibration);
+  setBar("#barJudgment",p.score);setBar("#barRestraint",p.mandateAdherencePct);setBar("#barCalibration",p.completenessPct);
   $("#ppNote").textContent=p.note||"Score grows from sealed receipts and measured outcomes. No receipts, no invented score.";
  }).catch(function(e){toast("Passport failed: "+e.message)})
  .finally(function(){ppBtn.disabled=false});
