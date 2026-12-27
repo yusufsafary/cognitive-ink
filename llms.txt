@@ -27,3 +27,6 @@ Agent skill: https://cognitive.ink/skill.md
 - Court v1 is rule-based with Ink RPC reads. Decision safety and reputation only, not financial advice.
 - No custody. No seed phrase. Cognitive never signs for users.
 - MCP, x402, Challenger payouts, Tydro and Nado modules are roadmap items unless marked live on site.
+
+- Receipt Verifier on home page reads any sealed receipt by ID (GET /receipt?id=RCP-XXXXXXXX).
+- Mandate Compiler preview in Agent Studio shows enforceable checks compiled from plain words before agent creation.
