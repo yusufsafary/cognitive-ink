@@ -2,6 +2,8 @@
 Proof of Cognition Protocol for Ink.
 Tagline: Every important decision gets a second mind.
 Site: https://cognitive.ink
+Intro: https://cognitive.ink/
+App: https://cognitive.ink/app
 API: https://cognitive-api.houseartbase.workers.dev
 Agent skill: https://cognitive.ink/skill.md
 
@@ -28,5 +30,5 @@ Agent skill: https://cognitive.ink/skill.md
 - No custody. No seed phrase. Cognitive never signs for users.
 - MCP, x402, Challenger payouts, Tydro and Nado modules are roadmap items unless marked live on site.
 
-- Receipt Verifier on home page reads any sealed receipt by ID (GET /receipt?id=RCP-XXXXXXXX).
+- Receipt Verifier in app reads any sealed receipt by ID (GET /receipt?id=RCP-XXXXXXXX).
 - Mandate Compiler preview in Agent Studio shows enforceable checks compiled from plain words before agent creation.
