@@ -9,22 +9,23 @@
 <link rel="canonical" href="https://cognitive.ink/">
 <meta property="og:title" content="Cognitive.ink · Every important decision gets a second mind">
 <meta property="og:description" content="Proof of Cognition Protocol for Ink. Agent Studio, Cognitive Court, sealed receipts, Cognitive Passport.">
-<meta property="og:image" content="https://cognitive.ink/img/og-v6.png">
+<meta property="og:image" content="https://cognitive.ink/img/og-v7.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cognitive.ink">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cognitive.ink, Proof of Cognition Protocol for Ink">
-<meta name="twitter:image" content="https://cognitive.ink/img/og-v6.png">
+<meta name="twitter:image" content="https://cognitive.ink/img/og-v7.png">
 <meta property="og:url" content="https://cognitive.ink/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/logo-v8.png" type="image/png">
-<link rel="manifest" href="manifest-v6.webmanifest">
-<link rel="stylesheet" href="css/style-v6.css?v=6-20261228-0120">
+<link rel="icon" href="img/logo-v9.png" type="image/png">
+<link rel="manifest" href="manifest-v7.webmanifest">
+<link rel="stylesheet" href="css/style-v7.css?v=7-20261228-0135">
 </head>
 <body>
+<div class="aurora" aria-hidden="true"></div><canvas id="bgfx" aria-hidden="true"></canvas>
 <nav><div class="navin">
-<a class="brand" href="/"><img class="logoimg" src="img/logo-v8.png" width="42" height="42" alt="Cognitive logo"><span><b>cognitive.ink</b><small>PROOF OF COGNITION PROTOCOL</small></span></a>
+<a class="brand" href="/"><img class="logoimg" src="img/logo-v9.png" width="42" height="42" alt="Cognitive logo"><span><b>cognitive.ink</b><small>PROOF OF COGNITION PROTOCOL</small></span></a>
 <div class="links">
 <a href="#learn">Learn</a><a href="#studio" class="on">Agents</a><a href="#court">Court</a><a href="#passport">Passport</a><a href="/docs">Protocol</a>
 </div>
@@ -82,11 +83,13 @@
 
 <div class="panel" id="studio">
 <div class="phead"><h2>Agent Studio</h2><span>LESSON 02 · BUILD YOUR MIND</span></div>
-<div class="agentid"><img class="orbimg" src="img/logo-v8.png" width="52" height="52" alt="Cognitive agent"><div><b>Your agent</b><small>AGENT ID ISSUED ON CREATE · INK</small></div><div class="score"><b>–</b><small>PASSPORT</small></div></div>
+<div class="agentid"><img class="orbimg" src="img/logo-v9.png" width="52" height="52" alt="Cognitive agent"><div><b>Your agent</b><small>AGENT ID ISSUED ON CREATE · INK</small></div><div class="score"><b>–</b><small>PASSPORT</small></div></div>
 <label class="fl" for="agentName">AGENT NAME</label>
 <input type="text" id="agentName" maxlength="40" placeholder="Atlas Mind" autocomplete="off">
+<label class="fl">AGENT STYLE · ONE TAP</label><div class="presets" role="group" aria-label="Agent style"><button type="button" class="preset" data-style="careful" aria-pressed="false">Careful<small>SMALL · SAFE</small></button><button type="button" class="preset on" data-style="balanced" aria-pressed="true">Balanced<small>RECOMMENDED</small></button><button type="button" class="preset" data-style="bold" aria-pressed="false">Bold<small>FAST · BIGGER</small></button></div>
 <label class="fl" for="mandate">MANDATE · PLAIN WORDS</label>
 <textarea id="mandate" maxlength="600" placeholder="Buy new launches only with real exit depth. Never buy clones. Ask me first above my limit."></textarea>
+<details class="advanced"><summary>ADVANCED · LIMITS + CHECKS</summary>
 <label class="fl" for="maxPos">MAX POSITION <b id="maxPosOut">0.04 ETH</b></label>
 <input type="range" id="maxPos" min="1" max="100" value="4">
 <label class="fl" for="confReq">CONFIDENCE REQUIRED <b id="confReqOut">70%</b></label>
@@ -102,10 +105,12 @@
 <div class="compiled-grid" id="compiledGrid"></div>
 <p class="compiled-note" id="compiledNote">Plain words become enforceable checks before your agent can act.</p>
 </div>
+</details>
 <div class="deploy">
-<button class="dep web" id="createAgent">Create agent on web<small>COGNITIVE.INK STUDIO</small></button>
-<button class="dep tg" id="deployTg">Deploy to Telegram<small>SAME MIND · SAME PASSPORT</small></button>
+<button class="dep web" id="createAgent">Create my agent →<small>ONE TAP · TELEGRAM CODE INCLUDED</small></button>
+<button class="dep tg" id="deployTg">Use in Telegram<small>AFTER CREATE · SAME MIND, SAME PASSPORT</small></button>
 </div>
+<p class="simple-note">Name it, pick a style, create. Limits stay editable in Advanced.</p>
 <div class="result" id="agentResult">
 <div id="agentResultBody"></div>
 <button class="copybtn" id="copyPair">Copy pairing code</button>
@@ -209,7 +214,7 @@
 <input type="text" id="passportId" placeholder="COG-000000" autocomplete="off">
 <div class="btns"><button class="b1" id="loadPassport">Load passport</button></div>
 <div class="result" id="passportResult">
-<div class="agentid" style="margin-top:0"><img class="orbimg" src="img/logo-v8.png" width="52" height="52" alt="Cognitive agent"><div><b id="ppName">Agent</b><small id="ppMeta">AGENT ID</small></div><div class="score"><b id="ppScore">–</b><small>SCORE</small></div></div>
+<div class="agentid" style="margin-top:0"><img class="orbimg" src="img/logo-v9.png" width="52" height="52" alt="Cognitive agent"><div><b id="ppName">Agent</b><small id="ppMeta">AGENT ID</small></div><div class="score"><b id="ppScore">–</b><small>SCORE</small></div></div>
 <div class="bars">
 <div class="bar"><label>DISCIPLINE SCORE <b>–</b></label><div class="track"><div class="fill" id="barJudgment" style="width:0%"></div></div></div>
 <div class="bar"><label>MANDATE ADHERENCE <b>–</b></label><div class="track"><div class="fill" id="barRestraint" style="width:0%"></div></div></div>
@@ -287,7 +292,7 @@
 <footer>
 <div class="foot">
 <div>
-<a class="brand" href="/"><img class="logoimg" src="img/logo-v8.png" width="42" height="42" alt="Cognitive logo"><span><b>cognitive.ink</b><small>PROOF OF COGNITION PROTOCOL</small></span></a>
+<a class="brand" href="/"><img class="logoimg" src="img/logo-v9.png" width="42" height="42" alt="Cognitive logo"><span><b>cognitive.ink</b><small>PROOF OF COGNITION PROTOCOL</small></span></a>
 <p class="note">Every important decision gets a second mind. Built for Ink humans and agents. No custody, no seed phrase, no invented score.</p>
 </div>
 <div><h5>PROJECT</h5><a href="/#studio">Agent Studio</a><a href="/#court">Cognitive Court</a><a href="/#passport">Passport</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/swap">Swap</a></div>
@@ -297,6 +302,6 @@
 <div class="legal">COGNITIVE.INK · PROOF OF COGNITION FOR INK DECISIONS<br>NO OFFICIAL CA YET · CLONES ARE NOT COGNITIVE</div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/app-v6.js?v=6-20261228-0120"></script>
+<script src="js/app-v7.js?v=7-20261228-0135"></script>
 </body>
 </html>
