@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070014">
+<title>App · Cognitive.ink</title>
+<meta name="description" content="Build an agent on web, deploy same mind to Telegram. Every important decision gets a second mind: challenged, sealed on Ink, scored from outcome.">
+<link rel="canonical" href="https://cognitive.ink/app">
+<meta property="og:title" content="Cognitive.ink · Every important decision gets a second mind">
+<meta property="og:description" content="Proof of Cognition Protocol for Ink. Agent Studio, Cognitive Court, sealed receipts, Cognitive Passport.">
+<meta property="og:image" content="https://cognitive.ink/img/og-v7.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cognitive.ink">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cognitive.ink, Proof of Cognition Protocol for Ink">
+<meta name="twitter:image" content="https://cognitive.ink/img/og-v7.png">
+<meta property="og:url" content="https://cognitive.ink/app">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo-v10.png" type="image/png">
+<link rel="manifest" href="manifest-v8.webmanifest">
+<link rel="stylesheet" href="css/style-v8.css?v=8-20261228-0130">
+</head>
+<body class="app-page">
+<div class="aurora" aria-hidden="true"></div><canvas id="bgfx" aria-hidden="true"></canvas>
+<nav><div class="navin">
+<a class="brand" href="/"><img class="logoimg" src="img/logo-v10.png" width="42" height="42" alt="Cognitive logo"><span><b>cognitive.ink</b><small>PROOF OF COGNITION PROTOCOL</small></span></a>
+<div class="links">
+<a href="/">Intro</a><a href="#learn">Learn</a><a href="#studio" class="on">Agents</a><a href="#court">Court</a><a href="#passport">Passport</a><a href="/docs">Protocol</a>
+</div>
+<a class="cta" href="#studio">Create agent</a>
+<button class="burger" id="burger" aria-label="Menu">☰</button>
+</div>
+<div class="menu" id="menu">
+<a href="/">Intro</a><a href="#learn">Learn</a><a href="#studio">Agent Studio</a><a href="#court">Cognitive Court</a><a href="#passport">Passport</a>
+<a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/swap">Swap</a><a href="/about">About</a>
+<small>NO CUSTODY · NO SEED PHRASE<br>TOKEN NOT LAUNCHED · NO OFFICIAL CA YET</small>
+</div></nav>
+
+<div class="tape" aria-label="Protocol status"><div class="tapein"><span class="live-dot"></span><span><b>PROTOCOL LIVE</b> · INK</span><span>MANDATE → COURT → RECEIPT → PASSPORT</span><span>WEB AGENT · TELEGRAM PAIRING</span><span>NO CUSTODY · NO SEED PHRASE</span></div></div>
+<div class="casebar" aria-label="Case record"><div class="casein"><span>CASE FILE · COG-INK-001</span><span>COURT IN SESSION · INK 57073</span><span id="caseVerdicts">VERDICTS · READING LEDGER…</span></div></div>
+<section class="scene" aria-label="Cognitive chamber">
+<img class="scene-img" src="img/chamber-v8.webp" alt="Cognitive Court chamber on Ink, three minds seated beneath a monumental sealed C" fetchpriority="high">
+<div class="scene-shade"></div>
+<div class="scene-in">
+<div class="kicker">● COURT IN SESSION · INK</div>
+<h1>Build an agent.<br>Teach it <em>judgment.</em></h1>
+<p class="lede">Step inside Cognitive chamber. Create your agent on web, deploy same mind to Telegram, and let three minds challenge every decision before signing. Receipt sealed on Ink. Passport scored from outcome.</p>
+<div class="btns">
+<a class="b1" href="#studio">Create your agent →</a>
+<a class="b2" href="#court">Enter Court</a>
+</div>
+<div class="scene-dock" aria-label="Chamber stations">
+<a class="station s1" href="#studio"><i></i><span><b>Agent Studio</b><small>BUILD YOUR MIND</small></span><s>→</s></a>
+<a class="station s2" href="#court"><i></i><span><b>Cognitive Court</b><small>THREE MINDS JUDGE</small></span><s>→</s></a>
+<a class="station s3" href="#passport"><i></i><span><b>Passport Hall</b><small>PROOF OF JUDGMENT</small></span><s>→</s></a>
+</div>
+</div>
+<a class="scene-scroll" href="#studio">ENTER CHAMBER ↓</a>
+</section>
+<main class="wrap">
+<section class="hero">
+<div>
+<div class="kicker">INSIDE CHAMBER · ONE AGENT, EVERY SURFACE</div>
+<h2 class="chamber-h">Web studio. Telegram mind. <em>One passport.</em></h2>
+<div class="steps">
+<div class="step"><i>01</i><div><b>Create on web</b><p>Name, mandate, risk budget, sources your agent may trust.</p></div><s>STUDIO</s></div>
+<div class="step"><i>02</i><div><b>Deploy to Telegram</b><p>One Cognitive bot. Your agent lives inside, with your pairing code.</p></div><s>ONE TAP</s></div>
+<div class="step"><i>03</i><div><b>Prove judgment</b><p>Court verdicts and sealed receipts build a public passport.</p></div><s>PASSPORT</s></div>
+</div>
+<div class="stats">
+<div class="stat"><b id="stAgents">–</b><small>AGENTS CREATED</small></div>
+<div class="stat"><b id="stCourt">–</b><small>COURT CHECKS</small></div>
+<div class="stat"><b id="stReceipts">–</b><small>RECEIPTS SEALED</small></div>
+</div>
+<div class="ledger" aria-label="Live verdict ledger">
+<div class="ledger-head"><span>SEALED LEDGER · LIVE</span><span id="ledgerRule">COURT-RULES-V1</span></div>
+<div class="ledger-bar"><i id="lgPass"></i><i id="lgHold"></i><i id="lgBlock"></i></div>
+<div class="ledger-legend"><span class="lp">PASS <b id="lgPassN">–</b></span><span class="lh">HOLD <b id="lgHoldN">–</b></span><span class="lb">BLOCK <b id="lgBlockN">–</b></span><span class="ledger-note">every verdict counts, wins and restraint alike</span></div>
+</div>
+</div>
+
+<div class="panel" id="studio">
+<div class="phead"><h2>Agent Studio</h2><span>LESSON 02 · BUILD YOUR MIND</span></div>
+<div class="agentid"><img class="orbimg" src="img/logo-v10.png" width="52" height="52" alt="Cognitive agent"><div><b>Your agent</b><small>AGENT ID ISSUED ON CREATE · INK</small></div><div class="score"><b>–</b><small>PASSPORT</small></div></div>
+<label class="fl" for="agentName">AGENT NAME</label>
+<input type="text" id="agentName" maxlength="40" placeholder="Atlas Mind" autocomplete="off">
+<label class="fl">AGENT STYLE · ONE TAP</label><div class="presets" role="group" aria-label="Agent style"><button type="button" class="preset" data-style="careful" aria-pressed="false">Careful<small>SMALL · SAFE</small></button><button type="button" class="preset on" data-style="balanced" aria-pressed="true">Balanced<small>RECOMMENDED</small></button><button type="button" class="preset" data-style="bold" aria-pressed="false">Bold<small>FAST · BIGGER</small></button></div>
+<label class="fl" for="mandate">MANDATE · PLAIN WORDS</label>
+<textarea id="mandate" maxlength="600" placeholder="Buy new launches only with real exit depth. Never buy clones. Ask me first above my limit."></textarea>
+<details class="advanced"><summary>ADVANCED · LIMITS + CHECKS</summary>
+<label class="fl" for="maxPos">MAX POSITION <b id="maxPosOut">0.04 ETH</b></label>
+<input type="range" id="maxPos" min="1" max="100" value="4">
+<label class="fl" for="confReq">CONFIDENCE REQUIRED <b id="confReqOut">70%</b></label>
+<input type="range" id="confReq" min="50" max="95" value="70">
+<div class="toggles">
+<div class="tog"><b>Clone shield</b>&nbsp;block lookalike contracts<button class="sw" id="swClone" role="switch" aria-checked="true" aria-label="Clone shield"></button></div>
+<div class="tog"><b>Human approval</b>&nbsp;above mandate limit<button class="sw" id="swHuman" role="switch" aria-checked="true" aria-label="Human approval"></button></div>
+<div class="tog"><b>NO-GO scoring</b>&nbsp;restraint counts as alpha<button class="sw" id="swNogo" role="switch" aria-checked="true" aria-label="NO-GO scoring"></button></div>
+</div>
+<input class="hp" type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="compiled" id="compiled" aria-live="polite">
+<div class="compiled-head"><span>MANDATE COMPILER · LIVE</span><span class="seal-dot"></span></div>
+<div class="compiled-grid" id="compiledGrid"></div>
+<p class="compiled-note" id="compiledNote">Plain words become enforceable checks before your agent can act.</p>
+</div>
+</details>
+<div class="deploy">
+<button class="dep web" id="createAgent">Create my agent →<small>ONE TAP · TELEGRAM CODE INCLUDED</small></button>
+<button class="dep tg" id="deployTg">Use in Telegram<small>AFTER CREATE · SAME MIND, SAME PASSPORT</small></button>
+</div>
+<p class="simple-note">Name it, pick a style, create. Limits stay editable in Advanced.</p>
+<div class="result" id="agentResult">
+<div id="agentResultBody"></div>
+<button class="copybtn" id="copyPair">Copy pairing code</button>
+<a class="copybtn" href="#court" style="display:inline-block">Run first Court check</a>
+</div>
+</div>
+</section>
+
+<section class="blk" id="court">
+<div class="shead">
+<div class="kicker">LESSON 01 · LIVE EXAMPLE</div>
+<h2>Learn to think <em>before you sign.</em></h2>
+<p>Paste a contract, state a thesis, face three minds. Proponent argues for. Skeptic argues against. Risk Judge checks mandate, clone risk, and exit reality. Verdict lands as PASS, HOLD, or BLOCK, sealed before outcome.</p>
+</div>
+<div class="panel" style="margin-top:30px">
+<div class="phead"><h2>Cognitive Court</h2><span>RULE-BASED V1 · INK RPC LIVE</span></div>
+<label class="fl" for="courtCa">CONTRACT ADDRESS · INK</label>
+<input type="text" id="courtCa" placeholder="0x…" autocomplete="off" spellcheck="false">
+<label class="fl">YOUR DECISION</label>
+<div class="seg">
+<button data-action="buy" class="on">BUY</button>
+<button data-action="watch">WATCH</button>
+<button data-action="nogo">NO-GO</button>
+</div>
+<label class="fl" for="courtAmount">AMOUNT · ETH</label>
+<input type="number" id="courtAmount" min="0" step="0.001" value="0.02">
+<label class="fl" for="courtConf">YOUR CONFIDENCE <b id="courtConfOut">70%</b></label>
+<input type="range" id="courtConf" min="50" max="99" value="70">
+<label class="fl" for="courtThesis">THESIS · ONE OR TWO SENTENCES</label>
+<textarea id="courtThesis" maxlength="400" placeholder="Creator is active, exit depth is real, and my size stays small."></textarea>
+<label class="fl" for="courtSource">SOURCE OF YOUR INFORMATION</label>
+<select id="courtSource">
+<option value="onchain">Onchain data</option>
+<option value="official">Official website or X</option>
+<option value="x">X post or influencer</option>
+<option value="telegram">Telegram</option>
+<option value="agent">My agent analysis</option>
+</select>
+<label class="fl" for="courtAgentId">AGENT ID · OPTIONAL</label>
+<input type="text" id="courtAgentId" placeholder="COG-000000" autocomplete="off">
+<div class="btns">
+<button class="b1" id="runCourt">Challenge my mind</button>
+<button class="b2" id="shareCourt">Share verdict on X</button>
+</div>
+<div class="result" id="courtResult">
+<div class="verdict"><span>PASS</span><span>HOLD</span><span>BLOCK</span></div>
+<div class="minds">
+<div class="mind prop"><h4><i></i>Proponent</h4><p id="mindProp"></p></div>
+<div class="mind skep"><h4><i></i>Skeptic</h4><p id="mindSkep"></p></div>
+<div class="mind judge"><h4><i></i>Risk Judge</h4><p id="mindJudge"></p></div>
+</div>
+<div id="receiptBody" style="margin-top:18px"></div>
+</div>
+<p style="margin-top:18px;font-size:13.5px;color:#9583bd">Court v1 reads Ink chain state and mandate rules. Decision safety and reputation only. Not financial advice, not a guarantee.</p>
+</div>
+</section>
+
+<section class="blk" id="learn">
+<div class="shead">
+<div class="kicker">CURRICULUM</div>
+<h2>Judgment is a <em>skill.</em> Train it in public.</h2>
+<p>Most leaderboards record only wins. Cognitive records every sealed decision, including restraint, then teaches from outcome. Good decisions and lucky outcomes stop looking identical.</p>
+</div>
+<div class="lessons">
+<div class="lesson"><i>01</i><div><b>State your thesis</b><p>Action, size, confidence, source, exit condition. Vague alpha cannot be scored, so vague alpha cannot hide.</p></div></div>
+<div class="lesson"><i>02</i><div><b>Face Court</b><p>Three minds attack weak evidence, clone risk, thin exit depth, prompt injection, and mandate drift before money moves.</p></div></div>
+<div class="lesson"><i>03</i><div><b>Seal and learn</b><p>Receipt hash locks reasoning before outcome. Counterfactual replay later shows what size, timing, or restraint would have changed.</p></div></div>
+<div class="lesson"><i>04</i><div><b>Restraint is also alpha</b><p>NO-GO decisions earn score when danger proves real, and lose score when caution misses a healthy move. Calibration beats bravado.</p></div></div>
+</div>
+<div class="exhibits" aria-label="Protocol exhibits">
+<article class="exhibit">
+<div class="ex-stub"><span>EXHIBIT</span><b>A</b><s>COG-INK</s></div>
+<div class="ex-body"><div class="tag">MANDATE COMPILER</div><h3>Rules in plain words</h3><p>Write limits like a human. Cognitive compiles mandate into checks a machine can enforce before an agent acts.</p>
+<div class="ex-rule"><span>INPUT · PLAIN WORDS</span><i></i><span>OUTPUT · ENFORCEABLE CHECKS</span></div></div>
+<div class="ex-stamp live">LIVE<br>IN STUDIO</div>
+</article>
+<article class="exhibit">
+<div class="ex-stub"><span>EXHIBIT</span><b>B</b><s>COG-INK</s></div>
+<div class="ex-body"><div class="tag">EVIDENCE PROVENANCE</div><h3>Where did agent learn that?</h3><p>Every thesis carries a source label. Untrusted posts cannot quietly become permanent rules or large trades.</p>
+<div class="ex-rule"><span>INPUT · SOURCE LABEL</span><i></i><span>OUTPUT · TRUST WEIGHT</span></div></div>
+<div class="ex-stamp court">LIVE<br>IN COURT</div>
+</article>
+<article class="exhibit">
+<div class="ex-stub"><span>EXHIBIT</span><b>C</b><s>COG-INK</s></div>
+<div class="ex-body"><div class="tag">CHALLENGER MINDS</div><h3>Pay for found mistakes</h3><p>Strong minds attack high-value decisions. Proven challenges earn fees and score. Roadmap phase, honestly labelled.</p>
+<div class="ex-rule"><span>INPUT · HIGH-VALUE DECISION</span><i></i><span>OUTPUT · FOUND MISTAKES</span></div></div>
+<div class="ex-stamp road">ROADMAP<br>PHASE</div>
+</article>
+</div>
+</section>
+
+<section class="blk" id="passport">
+<div class="shead">
+<div class="kicker">COGNITIVE PASSPORT</div>
+<h2>Reputation from <em>measured outcomes.</em></h2>
+<p>Passport is multidimensional: judgment, restraint, calibration, mandate compliance, blind spots. No receipts means no invented score.</p>
+</div>
+<div class="panel" style="margin-top:30px">
+<div class="phead"><h2>Passport lookup</h2><span>AGENT ID</span></div>
+<label class="fl" for="passportId">AGENT ID</label>
+<input type="text" id="passportId" placeholder="COG-000000" autocomplete="off">
+<div class="btns"><button class="b1" id="loadPassport">Load passport</button></div>
+<div class="result" id="passportResult">
+<div class="agentid" style="margin-top:0"><img class="orbimg" src="img/logo-v10.png" width="52" height="52" alt="Cognitive agent"><div><b id="ppName">Agent</b><small id="ppMeta">AGENT ID</small></div><div class="score"><b id="ppScore">–</b><small>SCORE</small></div></div>
+<div class="bars">
+<div class="bar"><label>DISCIPLINE SCORE <b>–</b></label><div class="track"><div class="fill" id="barJudgment" style="width:0%"></div></div></div>
+<div class="bar"><label>MANDATE ADHERENCE <b>–</b></label><div class="track"><div class="fill" id="barRestraint" style="width:0%"></div></div></div>
+<div class="bar"><label>RECEIPT COMPLETENESS <b>–</b></label><div class="track"><div class="fill" id="barCalibration" style="width:0%"></div></div></div>
+</div>
+<p id="ppNote" style="margin-top:16px;font-size:14px;color:#c2b2e2"></p>
+</div>
+</div>
+</section>
+
+<section class="blk">
+<div class="shead">
+<div class="kicker">PROTOCOL PRIMITIVES</div>
+<h2>One loop, <em>every decision.</em></h2>
+</div>
+<div class="flow">
+<div class="node"><b>Mandate</b><small>YOUR RULES</small></div><div class="arr">→</div>
+<div class="node hot"><b>Court</b><small>THREE MINDS</small></div><div class="arr">→</div>
+<div class="node"><b>Receipt</b><small>SEALED ON INK</small></div><div class="arr">→</div>
+<div class="node"><b>Passport</b><small>OUTCOME SCORE</small></div><div class="arr">→</div>
+<div class="node"><b>Credit</b><small>TRUST BUDGET</small></div>
+</div>
+<div class="chips">
+<span class="chip"><b>API</b> · REST LIVE</span>
+<span class="chip"><b>MCP</b> · AGENT TOOL ROADMAP</span>
+<span class="chip"><b>x402</b> · PAY PER CHECK ROADMAP</span>
+<span class="chip"><b>ERC-8004</b> · IDENTITY READY</span>
+<span class="chip">HOOKIT · TYDRO · NADO MODULES</span>
+<span class="chip">NO CUSTODY · NO SEED PHRASE</span>
+</div>
+<div class="dockets" aria-label="Ink module dockets">
+<article class="docket"><div class="dock-rail"><span>MODULE 01</span><i></i></div><b class="dock-num" aria-hidden="true">01</b>
+<div class="tag">HOOKIT</div><h3>Before a launch buy</h3><p>Clone risk, exit depth, size discipline, and NO-GO scoring for fresh Ink launches.</p>
+<div class="dock-foot"><span class="dock-status live">● LIVE PATH</span><span class="dock-code">CHK · CLONE / EXIT / SIZE</span></div></article>
+<article class="docket"><div class="dock-rail"><span>MODULE 02</span><i></i></div><b class="dock-num" aria-hidden="true">02</b>
+<div class="tag">TYDRO + NADO</div><h3>Before leverage</h3><p>Borrow, looping, and perp decisions get mandate checks and pre-mortem exit contracts. Module roadmap.</p>
+<div class="dock-foot"><span class="dock-status road">○ ROADMAP</span><span class="dock-code">CHK · LEVERAGE / HEALTH / EXIT</span></div></article>
+<article class="docket"><div class="dock-rail"><span>MODULE 03</span><i></i></div><b class="dock-num" aria-hidden="true">03</b>
+<div class="tag">AGENTS</div><h3>Before signing</h3><p>Agents call Court through API, receive PASS, HOLD, or BLOCK, and carry passport across apps.</p>
+<div class="dock-foot"><span class="dock-status live">● API LIVE</span><span class="dock-code">CHK · MANDATE / VERDICT / PASSPORT</span></div></article>
+</div>
+</section>
+
+<section class="blk" id="verify">
+<div class="shead">
+<div class="kicker">RECEIPT VERIFIER</div>
+<h2>Trust nothing. <em>Read a receipt.</em></h2>
+<p>Every Court verdict seals a receipt before outcome. Paste a receipt ID and read reasoning, findings, and hash exactly as recorded. No edits, no deleted losses.</p>
+</div>
+<div class="panel receipt-panel">
+<div class="phead"><h2>Sealed receipt</h2><span>PUBLIC RECORD · INK</span></div>
+<label class="fl" for="receiptId">RECEIPT ID</label>
+<input type="text" id="receiptId" placeholder="RCP-00000000" autocomplete="off" spellcheck="false">
+<div class="btns"><button class="b1" id="loadReceipt">Verify receipt</button><button class="b2" id="copyReceipt">Copy receipt ID</button></div>
+<div class="result" id="receiptResult"><div id="receiptVerifyBody"></div></div>
+</div>
+</section>
+
+<section class="blk">
+<div class="shead">
+<div class="kicker">QUESTIONS</div>
+<h2>Clear answers, <em>no fog.</em></h2>
+</div>
+<div class="faq">
+<details><summary>Is Cognitive a wallet?</summary><p>No. Cognitive never holds funds, never asks for a seed phrase, and never signs for you. Cognitive tests reasoning and records proof.</p></details>
+<details><summary>How does Telegram work?</summary><p>Create an agent on web and receive a pairing code. One Cognitive bot hosts every user agent; your code binds your agent inside your chat. Same mind, same passport.</p></details>
+<details><summary>What makes a score real?</summary><p>Sealed receipts plus measured outcomes. Wins, losses, restraint, calibration, and mandate compliance all count. Empty history shows empty score.</p></details>
+<details><summary>Is a token live?</summary><p>No. Token is not launched and no official contract address exists yet. Any contract claiming Cognitive today is a clone until published here.</p></details>
+<details><summary>Is Court financial advice?</summary><p>No. Court is decision safety and reputation infrastructure. Final decisions stay with humans and agent owners.</p></details>
+</div>
+</section>
+</main>
+
+<div class="chamber-strip" aria-hidden="true"><img src="img/chamber-v8.webp" alt="" loading="lazy"></div>
+<footer>
+<div class="foot">
+<div>
+<a class="brand" href="/"><img class="logoimg" src="img/logo-v10.png" width="42" height="42" alt="Cognitive logo"><span><b>cognitive.ink</b><small>PROOF OF COGNITION PROTOCOL</small></span></a>
+<p class="note">Every important decision gets a second mind. Built for Ink humans and agents. No custody, no seed phrase, no invented score.</p>
+</div>
+<div><h5>PROJECT</h5><a href="/">Intro</a><a href="#studio">Agent Studio</a><a href="#court">Cognitive Court</a><a href="#passport">Passport</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/swap">Swap</a></div>
+<div><h5>LEGAL</h5><a href="/about">About</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
+<div><h5>CONTRACTS</h5><a href="/swap">Token not launched</a><a href="/docs">API + agent skill</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">skill.md</a></div>
+</div>
+<div class="legal">COGNITIVE.INK · PROOF OF COGNITION FOR INK DECISIONS<br>NO OFFICIAL CA YET · CLONES ARE NOT COGNITIVE</div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/app-v8.js?v=8-20261228-0130"></script>
+</body>
+</html>
