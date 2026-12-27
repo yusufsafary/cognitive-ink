@@ -1,0 +1,29 @@
+# Cognitive.ink
+Proof of Cognition Protocol for Ink.
+Tagline: Every important decision gets a second mind.
+Site: https://cognitive.ink
+API: https://cognitive-api.houseartbase.workers.dev
+Agent skill: https://cognitive.ink/skill.md
+
+## Product
+- Agent Studio: create an agent on web with name, mandate, max position, confidence, clone shield, human approval, NO-GO scoring.
+- Telegram: one Cognitive bot hosts user agents; pairing code binds an agent into a chat. Same mind, same passport.
+- Cognitive Court: Proponent, Skeptic, Risk Judge return PASS, HOLD, or BLOCK before signing.
+- Receipt: thesis, source, confidence, verdict, and hash sealed before outcome.
+- Passport: judgment, restraint, calibration, and mandate compliance from measured outcomes.
+
+## API
+- GET /health
+- GET /state
+- POST /agent
+- GET /agent?id=COG-000000
+- POST /court
+- GET /receipt?id=RECEIPT_ID
+- GET /passport?agentId=COG-000000
+- POST /telegram/pair
+
+## Honest status
+- Token not launched. No official contract address, supply, pool, yield, buyback, or airdrop promise.
+- Court v1 is rule-based with Ink RPC reads. Decision safety and reputation only, not financial advice.
+- No custody. No seed phrase. Cognitive never signs for users.
+- MCP, x402, Challenger payouts, Tydro and Nado modules are roadmap items unless marked live on site.
