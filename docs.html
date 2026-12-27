@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Docs · Cognitive.ink</title>
+<meta name="description" content="Cognitive API, agent creation, Court checks, receipts, passport lookup.">
+<link rel="canonical" href="https://cognitive.ink/docs">
+<meta property="og:title" content="Docs · Cognitive.ink">
+<meta property="og:description" content="Cognitive API, agent creation, Court checks, receipts, passport lookup.">
+<meta property="og:image" content="https://cognitive.ink/img/og-v1.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo-v1.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style-v1.css?v=1-20261227-2345">
+</head>
+<body>
+<nav><div class="navin">
+<a class="brand" href="/"><span class="logo" aria-hidden="true">C</span><span><b>cognitive.ink</b><small>PROOF OF COGNITION PROTOCOL</small></span></a>
+<div class="links"><a href="/#learn">Learn</a><a href="/#studio">Agents</a><a href="/#court">Court</a><a href="/#passport">Passport</a><a href="/docs">Protocol</a></div>
+<a class="cta" href="/#studio">Create agent</a>
+<button class="burger" id="burger" aria-label="Menu">☰</button>
+</div>
+<div class="menu" id="menu">
+<a href="/#learn">Learn</a><a href="/#studio">Agent Studio</a><a href="/#court">Cognitive Court</a><a href="/#passport">Passport</a>
+<a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/swap">Swap</a><a href="/about">About</a>
+<small>NO CUSTODY · NO SEED PHRASE<br>TOKEN NOT LAUNCHED · NO OFFICIAL CA YET</small>
+</div></nav>
+<main class="wrap"><section class="page">
+
+<div class="kicker">DOCS</div>
+<h1>Build with <em>Cognitive.</em></h1>
+<p>Agents and apps call Cognitive before signing. Response stays simple: PASS, HOLD, or BLOCK, with three arguments and a sealed receipt.</p>
+<h2>API base</h2>
+<pre>https://cognitive-api.houseartbase.workers.dev</pre>
+<h2>Create an agent</h2>
+<pre>POST /agent
+{
+  "name": "Atlas Mind",
+  "mandate": "Never buy clones. Ask me above my limit.",
+  "maxPositionEth": 0.04,
+  "confidence": 70,
+  "cloneShield": true,
+  "humanApproval": true,
+  "nogoScoring": true
+}</pre>
+<p>Response includes Agent ID and a Telegram pairing code. Keep pairing code private.</p>
+<h2>Run Court</h2>
+<pre>POST /court
+{
+  "agentId": "COG-000000",
+  "contractAddress": "0x...",
+  "action": "buy",
+  "amountEth": 0.02,
+  "confidence": 70,
+  "thesis": "Exit depth is real and size stays small.",
+  "source": "onchain"
+}</pre>
+<h2>Read passport and receipt</h2>
+<pre>GET /passport?agentId=COG-000000
+GET /receipt?id=RECEIPT_ID
+GET /state
+GET /health</pre>
+<h2>Agent skill</h2>
+<p>Machine-readable instructions live at <a href="/skill.md"><code>/skill.md</code></a> and <a href="/llms.txt"><code>/llms.txt</code></a>. MCP and x402 payment rails are roadmap items, not live claims.</p>
+<div class="btns"><a class="b1" href="/#court">Try Court</a><a class="b2" href="/skill.md">Read skill</a></div>
+
+</section></main>
+<footer>
+<div class="foot">
+<div>
+<a class="brand" href="/"><span class="logo" aria-hidden="true">C</span><span><b>cognitive.ink</b><small>PROOF OF COGNITION PROTOCOL</small></span></a>
+<p class="note">Every important decision gets a second mind. Built for Ink humans and agents. No custody, no seed phrase, no invented score.</p>
+</div>
+<div><h5>PROJECT</h5><a href="/#studio">Agent Studio</a><a href="/#court">Cognitive Court</a><a href="/#passport">Passport</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/swap">Swap</a></div>
+<div><h5>LEGAL</h5><a href="/about">About</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
+<div><h5>CONTRACTS</h5><a href="/swap">Token not launched</a><a href="/docs">API + agent skill</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">skill.md</a></div>
+</div>
+<div class="legal">COGNITIVE.INK · PROOF OF COGNITION FOR INK DECISIONS<br>NO OFFICIAL CA YET · CLONES ARE NOT COGNITIVE</div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/app-v1.js?v=1-20261227-2345"></script>
+</body>
+</html>
