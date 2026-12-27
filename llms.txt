@@ -6,7 +6,7 @@ API: https://cognitive-api.houseartbase.workers.dev
 Agent skill: https://cognitive.ink/skill.md
 
 ## Product
-- Agent Studio: create an agent on web with name, mandate, max position, confidence, clone shield, human approval, NO-GO scoring.
+- Agent Studio: create an agent on web in one tap: name plus Careful, Balanced, or Bold style; mandate and limits stay editable in Advanced.
 - Telegram: one Cognitive bot hosts user agents; pairing code binds an agent into a chat. Same mind, same passport.
 - Cognitive Court: Proponent, Skeptic, Risk Judge return PASS, HOLD, or BLOCK before signing.
 - Receipt: thesis, source, confidence, verdict, and hash sealed before outcome.
