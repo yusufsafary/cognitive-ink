@@ -3,6 +3,7 @@
 Use Cognitive before an agent signs an important Ink decision.
 
 Base API: https://cognitive-api.houseartbase.workers.dev
+Web app: https://cognitive.ink/app
 
 ## Create agent
 POST /agent with name, mandate, maxPositionEth, confidence, cloneShield, humanApproval, nogoScoring.
@@ -24,5 +25,5 @@ Empty history means empty score. Never invent reputation.
 - Cognitive is decision safety and reputation, not financial advice.
 - Token is not launched; no official contract address exists yet.
 
-- Receipt Verifier on home page reads any sealed receipt by ID (GET /receipt?id=RCP-XXXXXXXX).
+- Receipt Verifier in app reads any sealed receipt by ID (GET /receipt?id=RCP-XXXXXXXX).
 - Mandate Compiler preview in Agent Studio shows enforceable checks compiled from plain words before agent creation.
