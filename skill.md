@@ -23,3 +23,6 @@ Empty history means empty score. Never invent reputation.
 - Never send seed phrases or private keys to Cognitive.
 - Cognitive is decision safety and reputation, not financial advice.
 - Token is not launched; no official contract address exists yet.
+
+- Receipt Verifier on home page reads any sealed receipt by ID (GET /receipt?id=RCP-XXXXXXXX).
+- Mandate Compiler preview in Agent Studio shows enforceable checks compiled from plain words before agent creation.
