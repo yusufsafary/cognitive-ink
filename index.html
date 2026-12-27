@@ -9,22 +9,22 @@
 <link rel="canonical" href="https://cognitive.ink/">
 <meta property="og:title" content="Cognitive.ink · Every important decision gets a second mind">
 <meta property="og:description" content="Proof of Cognition Protocol for Ink. Agent Studio, Cognitive Court, sealed receipts, Cognitive Passport.">
-<meta property="og:image" content="https://cognitive.ink/img/og-v3.png">
+<meta property="og:image" content="https://cognitive.ink/img/og-v4.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cognitive.ink">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cognitive.ink, Proof of Cognition Protocol for Ink">
-<meta name="twitter:image" content="https://cognitive.ink/img/og-v3.png">
+<meta name="twitter:image" content="https://cognitive.ink/img/og-v4.png">
 <meta property="og:url" content="https://cognitive.ink/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/logo-v5.png" type="image/png">
-<link rel="manifest" href="manifest-v3.webmanifest">
-<link rel="stylesheet" href="css/style-v3.css?v=3-20261228-0030">
+<link rel="icon" href="img/logo-v6.png" type="image/png">
+<link rel="manifest" href="manifest-v4.webmanifest">
+<link rel="stylesheet" href="css/style-v4.css?v=4-20261228-0045">
 </head>
 <body>
 <nav><div class="navin">
-<a class="brand" href="/"><img class="logoimg" src="img/logo-v5.png" width="42" height="42" alt="Cognitive logo"><span><b>cognitive.ink</b><small>PROOF OF COGNITION PROTOCOL</small></span></a>
+<a class="brand" href="/"><img class="logoimg" src="img/logo-v6.png" width="42" height="42" alt="Cognitive logo"><span><b>cognitive.ink</b><small>PROOF OF COGNITION PROTOCOL</small></span></a>
 <div class="links">
 <a href="#learn">Learn</a><a href="#studio" class="on">Agents</a><a href="#court">Court</a><a href="#passport">Passport</a><a href="/docs">Protocol</a>
 </div>
@@ -38,6 +38,7 @@
 </div></nav>
 
 <div class="tape" aria-label="Protocol status"><div class="tapein"><span class="live-dot"></span><span><b>PROTOCOL LIVE</b> · INK</span><span>MANDATE → COURT → RECEIPT → PASSPORT</span><span>WEB AGENT · TELEGRAM PAIRING</span><span>NO CUSTODY · NO SEED PHRASE</span></div></div>
+<div class="casebar" aria-label="Case record"><div class="casein"><span>CASE FILE · COG-INK-001</span><span>COURT IN SESSION · INK 57073</span><span id="caseVerdicts">VERDICTS · READING LEDGER…</span></div></div>
 <main class="wrap">
 <section class="hero">
 <div>
@@ -59,11 +60,16 @@
 <div class="stat"><b id="stCourt">–</b><small>COURT CHECKS</small></div>
 <div class="stat"><b id="stReceipts">–</b><small>RECEIPTS SEALED</small></div>
 </div>
+<div class="ledger" aria-label="Live verdict ledger">
+<div class="ledger-head"><span>SEALED LEDGER · LIVE</span><span id="ledgerRule">COURT-RULES-V1</span></div>
+<div class="ledger-bar"><i id="lgPass"></i><i id="lgHold"></i><i id="lgBlock"></i></div>
+<div class="ledger-legend"><span class="lp">PASS <b id="lgPassN">–</b></span><span class="lh">HOLD <b id="lgHoldN">–</b></span><span class="lb">BLOCK <b id="lgBlockN">–</b></span><span class="ledger-note">every verdict counts, wins and restraint alike</span></div>
+</div>
 </div>
 
 <div class="panel" id="studio">
 <div class="phead"><h2>Agent Studio</h2><span>LESSON 02 · BUILD YOUR MIND</span></div>
-<div class="agentid"><img class="orbimg" src="img/logo-v5.png" width="52" height="52" alt="Cognitive agent"><div><b>Your agent</b><small>AGENT ID ISSUED ON CREATE · INK</small></div><div class="score"><b>–</b><small>PASSPORT</small></div></div>
+<div class="agentid"><img class="orbimg" src="img/logo-v6.png" width="52" height="52" alt="Cognitive agent"><div><b>Your agent</b><small>AGENT ID ISSUED ON CREATE · INK</small></div><div class="score"><b>–</b><small>PASSPORT</small></div></div>
 <label class="fl" for="agentName">AGENT NAME</label>
 <input type="text" id="agentName" maxlength="40" placeholder="Atlas Mind" autocomplete="off">
 <label class="fl" for="mandate">MANDATE · PLAIN WORDS</label>
@@ -78,6 +84,11 @@
 <div class="tog"><b>NO-GO scoring</b>&nbsp;restraint counts as alpha<button class="sw" id="swNogo" role="switch" aria-checked="true" aria-label="NO-GO scoring"></button></div>
 </div>
 <input class="hp" type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="compiled" id="compiled" aria-live="polite">
+<div class="compiled-head"><span>MANDATE COMPILER · LIVE</span><span class="seal-dot"></span></div>
+<div class="compiled-grid" id="compiledGrid"></div>
+<p class="compiled-note" id="compiledNote">Plain words become enforceable checks before your agent can act.</p>
+</div>
 <div class="deploy">
 <button class="dep web" id="createAgent">Create agent on web<small>COGNITIVE.INK STUDIO</small></button>
 <button class="dep tg" id="deployTg">Deploy to Telegram<small>SAME MIND · SAME PASSPORT</small></button>
@@ -170,7 +181,7 @@
 <input type="text" id="passportId" placeholder="COG-000000" autocomplete="off">
 <div class="btns"><button class="b1" id="loadPassport">Load passport</button></div>
 <div class="result" id="passportResult">
-<div class="agentid" style="margin-top:0"><img class="orbimg" src="img/logo-v5.png" width="52" height="52" alt="Cognitive agent"><div><b id="ppName">Agent</b><small id="ppMeta">AGENT ID</small></div><div class="score"><b id="ppScore">–</b><small>SCORE</small></div></div>
+<div class="agentid" style="margin-top:0"><img class="orbimg" src="img/logo-v6.png" width="52" height="52" alt="Cognitive agent"><div><b id="ppName">Agent</b><small id="ppMeta">AGENT ID</small></div><div class="score"><b id="ppScore">–</b><small>SCORE</small></div></div>
 <div class="bars">
 <div class="bar"><label>DISCIPLINE SCORE <b>–</b></label><div class="track"><div class="fill" id="barJudgment" style="width:0%"></div></div></div>
 <div class="bar"><label>MANDATE ADHERENCE <b>–</b></label><div class="track"><div class="fill" id="barRestraint" style="width:0%"></div></div></div>
@@ -208,6 +219,21 @@
 </div>
 </section>
 
+<section class="blk" id="verify">
+<div class="shead">
+<div class="kicker">RECEIPT VERIFIER</div>
+<h2>Trust nothing. <em>Read a receipt.</em></h2>
+<p>Every Court verdict seals a receipt before outcome. Paste a receipt ID and read reasoning, findings, and hash exactly as recorded. No edits, no deleted losses.</p>
+</div>
+<div class="panel receipt-panel">
+<div class="phead"><h2>Sealed receipt</h2><span>PUBLIC RECORD · INK</span></div>
+<label class="fl" for="receiptId">RECEIPT ID</label>
+<input type="text" id="receiptId" placeholder="RCP-00000000" autocomplete="off" spellcheck="false">
+<div class="btns"><button class="b1" id="loadReceipt">Verify receipt</button><button class="b2" id="copyReceipt">Copy receipt ID</button></div>
+<div class="result" id="receiptResult"><div id="receiptVerifyBody"></div></div>
+</div>
+</section>
+
 <section class="blk">
 <div class="shead">
 <div class="kicker">QUESTIONS</div>
@@ -226,7 +252,7 @@
 <footer>
 <div class="foot">
 <div>
-<a class="brand" href="/"><img class="logoimg" src="img/logo-v5.png" width="42" height="42" alt="Cognitive logo"><span><b>cognitive.ink</b><small>PROOF OF COGNITION PROTOCOL</small></span></a>
+<a class="brand" href="/"><img class="logoimg" src="img/logo-v6.png" width="42" height="42" alt="Cognitive logo"><span><b>cognitive.ink</b><small>PROOF OF COGNITION PROTOCOL</small></span></a>
 <p class="note">Every important decision gets a second mind. Built for Ink humans and agents. No custody, no seed phrase, no invented score.</p>
 </div>
 <div><h5>PROJECT</h5><a href="/#studio">Agent Studio</a><a href="/#court">Cognitive Court</a><a href="/#passport">Passport</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/swap">Swap</a></div>
@@ -236,6 +262,6 @@
 <div class="legal">COGNITIVE.INK · PROOF OF COGNITION FOR INK DECISIONS<br>NO OFFICIAL CA YET · CLONES ARE NOT COGNITIVE</div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/app-v3.js?v=3-20261228-0030"></script>
+<script src="js/app-v4.js?v=4-20261228-0045"></script>
 </body>
 </html>
