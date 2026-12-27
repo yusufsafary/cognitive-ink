@@ -324,3 +324,4 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 @media(max-width:760px){.tapein{overflow:hidden}.backtop{bottom:88px}}
 .reveal{transition-delay:var(--rd,0s)}
 @media(prefers-reduced-motion:reduce){.seal-orbit i,.stat b.loading{animation:none!important}}
+@media(max-width:380px){.seal-orbit{width:58px;height:58px;top:-34px;right:-4px;opacity:.55}.seal-orbit b{inset:21px}.seal-orbit i:nth-child(2){inset:11px}}
