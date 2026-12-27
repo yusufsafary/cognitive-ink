@@ -171,3 +171,6 @@ pre{background:var(--ink);color:#e9d5ff;border-radius:18px;padding:20px;overflow
  .wrap{padding:0 32px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.logoimg{width:42px;height:42px;border-radius:13px;flex:none;display:block}
+.orbimg{width:52px;height:52px;border-radius:16px;flex:none;display:block}
