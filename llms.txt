@@ -25,7 +25,7 @@ Agent skill: https://cognitive.ink/skill.md
 - POST /telegram/pair
 
 ## Honest status
-- $COG launches on Hookit on 28 Dec 2026 at 16:00 UTC. No official contract address yet. No yield, buyback, or airdrop promise.
+- $COG is live on Hookit. Official CA: 0x1404Cc3BE224d0dE47D40423980cfc82eE895c08. Hookit: https://www.hookit.fun/token/0x1404Cc3BE224d0dE47D40423980cfc82eE895c08. No yield, buyback, or airdrop promise.
 - Court v1 is rule-based with Ink RPC reads. Decision safety and reputation only, not financial advice.
 - No custody. No seed phrase. Cognitive never signs for users.
 - MCP, x402, Challenger payouts, Tydro and Nado modules are roadmap items unless marked live on site.
