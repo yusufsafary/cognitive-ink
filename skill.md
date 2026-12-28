@@ -23,7 +23,7 @@ Empty history means empty score. Never invent reputation.
 ## Rules
 - Never send seed phrases or private keys to Cognitive.
 - Cognitive is decision safety and reputation, not financial advice.
-- $COG launches on Hookit on 28 Dec 2026 at 16:00 UTC; no official contract address exists yet. Verify CA on cognitive.ink at launch.
+- $COG is live on Hookit. Official CA: 0x1404Cc3BE224d0dE47D40423980cfc82eE895c08. Hookit: https://www.hookit.fun/token/0x1404Cc3BE224d0dE47D40423980cfc82eE895c08. No yield, buyback, or airdrop promise.
 
 - Receipt Verifier in app reads any sealed receipt by ID (GET /receipt?id=RCP-XXXXXXXX).
 - Mandate Compiler preview in Agent Studio shows enforceable checks compiled from plain words before agent creation.
